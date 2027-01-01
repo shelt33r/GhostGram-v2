@@ -12,6 +12,7 @@ import GGFeaturesShared
 /// half of «Профиль и Настройки». Every setting has one row; every row applies at once except the
 /// app icon (iOS asks itself) — nothing here restarts the app.
 enum InterfaceMenu {
+    private static let chatListHeaderButtons = GGMenuSectionID("appearance.chatList.headerButtons")
     private static let chatListStories = GGMenuSectionID("appearance.chatList.stories")
     private static let chatListPreviews = GGMenuSectionID("appearance.chatList.previews")
     private static let chatListAvatars = GGMenuSectionID("appearance.chatList.avatars")
@@ -96,6 +97,12 @@ enum InterfaceMenu {
             GGMenuChoiceOption(value: "noDelete", title: { GGStrings.Interface.Menu.swipeNoDelete }),
             GGMenuChoiceOption(value: "none", title: { GGStrings.Interface.Menu.swipeNone })
         ])))
+
+        // Header buttons
+        GGMenuRegistry.register(section: GGMenuSectionDescriptor(id: InterfaceMenu.chatListHeaderButtons, screen: .tab(tab), order: 200, header: { GGStrings.Interface.Menu.headerButtonsHeader }))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideEditButton", section: InterfaceMenu.chatListHeaderButtons, order: 100, title: { GGStrings.Interface.Menu.hideEditButton }, kind: .toggle(.global(InterfaceSettings.hideEditButton))))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideStoryButton", section: InterfaceMenu.chatListHeaderButtons, order: 200, title: { GGStrings.Interface.Menu.hideStoryButton }, kind: .toggle(.global(InterfaceSettings.hideStoryButton))))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideComposeButton", section: InterfaceMenu.chatListHeaderButtons, order: 300, title: { GGStrings.Interface.Menu.hideComposeButton }, kind: .toggle(.global(InterfaceSettings.hideComposeButton))))
 
         // Stories
         GGMenuRegistry.register(section: GGMenuSectionDescriptor(id: InterfaceMenu.chatListStories, screen: .tab(tab), order: 300, header: { GGStrings.Interface.Menu.storiesHeader }))

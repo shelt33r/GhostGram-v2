@@ -99,6 +99,33 @@ enum GGChatListFeature {
             GGSenderAvatarDecoration.apply(decoration)
         })
 
+        GGChatListHooks.headerLeftButton.register({ button, header in
+            guard case .chatList(groupId: .root) = header.location, InterfaceSettings.hideEditButton.value, button?.id == "edit" else {
+                return button
+            }
+            return nil
+        })
+
+        GGChatListHooks.headerRightButtons.register({ buttons, header in
+            guard case .chatList(groupId: .root) = header.location else {
+                return buttons
+            }
+            let hideStory = InterfaceSettings.hideStoryButton.value
+            let hideCompose = InterfaceSettings.hideComposeButton.value
+            guard hideStory || hideCompose else {
+                return buttons
+            }
+            return buttons.filter { button in
+                if hideStory && button.id == "story" {
+                    return false
+                }
+                if hideCompose && button.id == "compose" {
+                    return false
+                }
+                return true
+            }
+        })
+
         GGHiddenTabBarSettingsButton.register()
     }
 

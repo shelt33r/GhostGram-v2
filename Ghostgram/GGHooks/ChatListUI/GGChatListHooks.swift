@@ -60,6 +60,9 @@ public enum GGChatListHooks {
     /// thread: answer from memory.
     public static let titleAccessoryWidth = GGHookPoint<(GGChatListRowContext) -> CGFloat>("chatList.titleAccessoryWidth")
 
+    /// Transformer of the header's left button (e.g. hide «Edit»).
+    public static let headerLeftButton = GGHookPoint<(NavigationBarComponent.Button?, GGChatListHeaderContext) -> NavigationBarComponent.Button?>("chatList.headerLeftButton")
+
     /// Transformer of the header's right buttons (account switcher, «read all», Android-style actions).
     public static let headerRightButtons = GGHookPoint<([NavigationBarComponent.Button], GGChatListHeaderContext) -> [NavigationBarComponent.Button]>("chatList.headerRightButtons")
 
@@ -185,6 +188,18 @@ func ggChatListRowDidLayout(_ node: ChatListItemNode, item: ChatListItem, avatar
     for handler in GGChatListHooks.rowDidLayout.handlers {
         handler(layout)
     }
+}
+
+func ggChatListHeaderLeftButton(_ button: NavigationBarComponent.Button?, context: AccountContext, location: ChatListControllerLocation) -> NavigationBarComponent.Button? {
+    if GGChatListHooks.headerLeftButton.isEmpty {
+        return button
+    }
+    var result = button
+    let headerContext = GGChatListHeaderContext(context: context, location: location)
+    for handler in GGChatListHooks.headerLeftButton.handlers {
+        result = handler(result, headerContext)
+    }
+    return result
 }
 
 func ggChatListHeaderRightButtons(_ buttons: [NavigationBarComponent.Button], context: AccountContext, location: ChatListControllerLocation) -> [NavigationBarComponent.Button] {

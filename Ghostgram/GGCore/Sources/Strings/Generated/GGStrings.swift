@@ -8571,6 +8571,11 @@ public enum GGStrings {
                 return GGLocalization.shared.string("interface.menu.ghostIconName")
             }
 
+            /// Header buttons
+            public static var headerButtonsHeader: Swift.String {
+                return GGLocalization.shared.string("interface.menu.headerButtonsHeader")
+            }
+
             /// {count} hidden
             public static func hiddenCount(count: Swift.Int) -> Swift.String {
                 return GGLocalization.shared.plural("interface.menu.hiddenCount", count: count, [])
@@ -8586,6 +8591,11 @@ public enum GGStrings {
                 return GGLocalization.shared.string("interface.menu.hideAllChatsInfo")
             }
 
+            /// Hide New Chat Button
+            public static var hideComposeButton: Swift.String {
+                return GGLocalization.shared.string("interface.menu.hideComposeButton")
+            }
+
             /// No “Connecting…” in Title
             public static var hideConnectionText: Swift.String {
                 return GGLocalization.shared.string("interface.menu.hideConnectionText")
@@ -8594,6 +8604,11 @@ public enum GGStrings {
             /// The title stays Chats, the indicator stays by the proxy
             public static var hideConnectionTextInfo: Swift.String {
                 return GGLocalization.shared.string("interface.menu.hideConnectionTextInfo")
+            }
+
+            /// Hide “Edit” Button
+            public static var hideEditButton: Swift.String {
+                return GGLocalization.shared.string("interface.menu.hideEditButton")
             }
 
             /// Hide Emoji Statuses
@@ -8639,6 +8654,11 @@ public enum GGStrings {
             /// Hide Stories Above the List
             public static var hideStories: Swift.String {
                 return GGLocalization.shared.string("interface.menu.hideStories")
+            }
+
+            /// Hide Add Story Button (+)
+            public static var hideStoryButton: Swift.String {
+                return GGLocalization.shared.string("interface.menu.hideStoryButton")
             }
 
             /// No Story Rings on Avatars
