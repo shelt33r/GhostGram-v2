@@ -44,13 +44,22 @@ struct GGInterfaceSnapshot: Equatable {
         return GGInterfaceThemeKey(rowStyle: self.rowStyle, avatarShape: self.avatarShape, storyRingColor: self.storyRingColor, pinnedTintIntensity: self.pinnedTintIntensity, titleStyle: self.titleStyle, hideSearchField: self.hideSearchField, folderKey: "\(self.folderAllChatsTitle)|\(self.compactFolderTabs)|\(self.folderBarHeightOffset)|\(self.foldersAtBottom)", rowContentKey: self.rowContentKey)
     }
 
-    static func rowContentKey(hidePreview: Bool, hidePreviewScope: String, swipeActions: String) -> String {
+    static func rowContentKey(hidePreview: Bool, hidePreviewScope: String, swipeActions: String, hideEditButton: Bool = false, hideStoryButton: Bool = false, hideComposeButton: Bool = false) -> String {
         var parts: [String] = []
         if hidePreview {
             parts.append("preview:\(hidePreviewScope)")
         }
         if swipeActions != "all" {
             parts.append("swipe:\(swipeActions)")
+        }
+        if hideEditButton {
+            parts.append("noEdit")
+        }
+        if hideStoryButton {
+            parts.append("noStory")
+        }
+        if hideComposeButton {
+            parts.append("noCompose")
         }
         return parts.joined(separator: "|")
     }
@@ -220,7 +229,7 @@ struct GGInterfaceSnapshot: Equatable {
             characterCounter: InterfaceSettings.characterCounter.value,
             formattingToolbar: InterfaceSettings.formattingToolbar.value,
             typingAnimation: typingAnimation,
-            rowContentKey: GGInterfaceSnapshot.rowContentKey(hidePreview: InterfaceSettings.hidePreview.value, hidePreviewScope: InterfaceSettings.hidePreviewScope.value, swipeActions: InterfaceSettings.swipeActions.value)
+            rowContentKey: GGInterfaceSnapshot.rowContentKey(hidePreview: InterfaceSettings.hidePreview.value, hidePreviewScope: InterfaceSettings.hidePreviewScope.value, swipeActions: InterfaceSettings.swipeActions.value, hideEditButton: InterfaceSettings.hideEditButton.value, hideStoryButton: InterfaceSettings.hideStoryButton.value, hideComposeButton: InterfaceSettings.hideComposeButton.value)
         )
     }
 }

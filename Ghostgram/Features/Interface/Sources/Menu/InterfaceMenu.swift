@@ -14,6 +14,7 @@ import GGFeaturesShared
 enum InterfaceMenu {
     private static let chatListEdgeBlur = GGMenuSectionID("appearance.chatList.edgeBlur")
     private static let chatListContextMenu = GGMenuSectionID("appearance.chatList.contextMenu")
+    private static let chatListHeaderButtons = GGMenuSectionID("appearance.chatList.headerButtons")
     private static let chatListStories = GGMenuSectionID("appearance.chatList.stories")
     private static let chatListPreviews = GGMenuSectionID("appearance.chatList.previews")
     private static let chatListAvatars = GGMenuSectionID("appearance.chatList.avatars")
@@ -340,6 +341,12 @@ enum InterfaceMenu {
             kind: .slider(.global(InterfaceSettings.contextMenuBlur), range: 0.0 ... 150.0, step: 5.0, format: InterfaceMenu.percent),
             searchKeywords: { ["blur", "context", "menu", "circle", "video", "размытие", "меню", "кружок"] }
         ))
+
+        // Header buttons
+        GGMenuRegistry.register(section: GGMenuSectionDescriptor(id: InterfaceMenu.chatListHeaderButtons, screen: .tab(tab), order: 200, header: { GGStrings.Interface.Menu.headerButtonsHeader }))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideEditButton", section: InterfaceMenu.chatListHeaderButtons, order: 100, title: { GGStrings.Interface.Menu.hideEditButton }, kind: .toggle(.global(InterfaceSettings.hideEditButton))))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideStoryButton", section: InterfaceMenu.chatListHeaderButtons, order: 200, title: { GGStrings.Interface.Menu.hideStoryButton }, kind: .toggle(.global(InterfaceSettings.hideStoryButton))))
+        GGMenuRegistry.register(GGMenuRow(id: "interface.chatList.hideComposeButton", section: InterfaceMenu.chatListHeaderButtons, order: 300, title: { GGStrings.Interface.Menu.hideComposeButton }, kind: .toggle(.global(InterfaceSettings.hideComposeButton))))
 
         // Stories
         GGMenuRegistry.register(section: GGMenuSectionDescriptor(id: InterfaceMenu.chatListStories, screen: .tab(tab), order: 300, header: { GGStrings.Interface.Menu.storiesHeader }))

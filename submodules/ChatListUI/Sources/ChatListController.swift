@@ -2800,8 +2800,8 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController,
                 title: self.plainTitle,
                 titleComponent: primaryContext.chatTitleComponent.flatMap { AnyComponent<Empty>($0) },
                 chatListTitle: primaryContext.chatListTitle,
-                leftButton: primaryContext.leftButton,
-                // GHOST: features add header buttons (GGChatListHooks.headerRightButtons)
+                // GHOST: features may hide/replace header buttons (GGChatListHooks.headerLeftButton / headerRightButtons)
+                leftButton: ggChatListHeaderLeftButton(primaryContext.leftButton, context: self.context, location: self.location),
                 rightButtons: ggChatListHeaderRightButtons(primaryContext.rightButtons, context: self.context, location: self.location),
                 backPressed: displayBackButton ? { [weak self] in
                     guard let self else {

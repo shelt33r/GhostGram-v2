@@ -127,6 +127,9 @@ enum InterfaceSettings {
     static let avatarScale = GGSetting<String>("interface.chatList.avatarScale", default: "100")
     static let hideEmojiStatus = GGSetting<Bool>("interface.chatList.hideEmojiStatus", default: false)
     static let hideSearchField = GGSetting<Bool>("interface.chatList.hideSearchField", default: false)
+    static let hideEditButton = GGSetting<Bool>("interface.chatList.hideEditButton", default: false)
+    static let hideStoryButton = GGSetting<Bool>("interface.chatList.hideStoryButton", default: false)
+    static let hideComposeButton = GGSetting<Bool>("interface.chatList.hideComposeButton", default: false)
     /// A small avatar of the sender before the preview text (groups).
     static let senderAvatars = GGSetting<Bool>("interface.chatList.senderAvatars", default: false)
     static let hidePreview = GGSetting<Bool>("interface.chatList.hidePreview", default: false)
